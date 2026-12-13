@@ -15,6 +15,7 @@ function DashboardHome({ activities }) {
   return (
     <div className="dashboard-home">
       <h1 className="dashboard-title">Dashboard</h1>
+      
       {/* KPI ROW */}
       <div className="stats-row">
         <KPICard className="total-clients-card" data={dashboardData.kpis.totalClients} icon={<PiUsersThreeFill />} />
