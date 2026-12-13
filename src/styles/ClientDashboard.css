@@ -141,6 +141,10 @@
     margin: 1.5rem 0;
   }
 
+  .stats-row {
+    margin: 0;
+  }
+
   /* Tighter card padding */
   .line-chart-card,
   .pie-chart-card,
@@ -150,7 +154,6 @@
   .clients-table-wrapper {
     padding: 1rem;
   }
-
   .settings-btns-container {
     padding: 1.5rem 1rem;
   }
