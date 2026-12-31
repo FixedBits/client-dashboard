@@ -40,7 +40,3 @@
 .charts-row .pie-chart-card {
   flex: 1;
 }
-
-.charts-row {
-  gap: 2rem;
-}

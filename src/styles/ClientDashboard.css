@@ -36,9 +36,9 @@
   background: #1d4ed8;
 }
 
-/* =========================================================
+/* =========================================
    CONTENT ROWS
-========================================================= */
+========================================== */
 /* Row of charts (line chart + pie chart) */
 .charts-row {
   display: flex;
@@ -83,6 +83,9 @@
   overflow-x: auto;
 }
 
+/* ==========================================
+   SEARCH BAR
+========================================= */
 .search-input {
   background: var(--input-bg);
   color: var(--input-text);
@@ -90,6 +93,7 @@
   border-radius: 6px;
   padding: 0.7rem 0.7rem;
   margin: 1rem;
+  box-shadow: 0 4px 20px #0000001a;
 }
 
 .search-input:focus {
@@ -145,6 +149,14 @@
   /* Sidebar moves out of the side, content takes full width */
   .dashboard {
     flex-direction: column;
+  }
+
+  .clients-table-wrapper {
+    margin: 1rem 0;
+  }
+
+  .add-client-form {
+    margin: 1.5rem 0;
   }
 
   .dashboard-content {
