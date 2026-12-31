@@ -92,6 +92,12 @@
   margin: 1rem;
 }
 
+.search-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
 .search-label {
   font-size: 0.8em;
   margin: 1rem 0 0 1rem;
