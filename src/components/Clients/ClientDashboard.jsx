@@ -44,6 +44,8 @@ function ClientDashboard() {
   // Form visibility state
   const [showForm, setShowForm] = useState(false);
 
+  const [search, setSearch] = useState("");
+
   // Add new client to top of list
   function handleAddClient(newClient) {
     setClients((prev) => [newClient, ...prev]);
@@ -79,6 +81,9 @@ function ClientDashboard() {
     addActivity(`Deleted client: ${deletedClient.name}`);
   }
 
+  const filteredClients = clients.filter((client) => {
+    client.name.toLowerCase().includes(search.toLowerCase());
+  });
   return (
     <div className={darkMode ? "dashboard dark-mode" : "dashboard"}>
       <SidePanel />
