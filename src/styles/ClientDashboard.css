@@ -83,6 +83,20 @@
   overflow-x: auto;
 }
 
+.search-input {
+  background: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 0.7rem 0.7rem;
+  margin: 1rem;
+}
+
+.search-label {
+  font-size: 0.8em;
+  margin: 1rem 0 0 1rem;
+}
+
 /* =========================================================
    RESPONSIVE: LARGE LAPTOPS (up to 1400px)
 ========================================================= */

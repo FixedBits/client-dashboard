@@ -81,9 +81,8 @@ function ClientDashboard() {
     addActivity(`Deleted client: ${deletedClient.name}`);
   }
 
-  const filteredClients = clients.filter((client) => {
-    client.name.toLowerCase().includes(search.toLowerCase());
-  });
+  const filteredClients = clients.filter((client) => client.name.toLowerCase().includes(search.toLowerCase()) || client.email.toLowerCase().includes(search.toLowerCase()) || client.company.toLowerCase().includes(search.toLowerCase()));
+
   return (
     <div className={darkMode ? "dashboard dark-mode" : "dashboard"}>
       <SidePanel />
@@ -105,7 +104,11 @@ function ClientDashboard() {
                 )}
                 {/* Form (shown only when toggled) */}
                 {showForm && <ClientForm onAddClient={handleAddClient} onCancel={() => setShowForm(false)} />} {/* Table with handlers */}
-                <ClientTable clients={clients} onSave={handleSave} onDelete={handleDelete} />
+                <label className="search-label" htmlFor="search">
+                  Search Clients
+                </label>
+                <input id="search" className="search-input" type="text" value={search} onChange={(e) => setSearch(e.target.value)} />
+                <ClientTable clients={filteredClients} onSave={handleSave} onDelete={handleDelete} />
               </>
             }
           />
