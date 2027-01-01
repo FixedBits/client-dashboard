@@ -46,6 +46,8 @@ function ClientDashboard() {
 
   const [search, setSearch] = useState("");
 
+  const [statusFilter, setStatusFilter] = useState("All");
+
   // Add new client to top of list
   function handleAddClient(newClient) {
     setClients((prev) => [newClient, ...prev]);
@@ -81,7 +83,11 @@ function ClientDashboard() {
     addActivity(`Deleted client: ${deletedClient.name}`);
   }
 
-  const filteredClients = clients.filter((client) => client.name.toLowerCase().includes(search.toLowerCase()) || client.email.toLowerCase().includes(search.toLowerCase()) || client.company.toLowerCase().includes(search.toLowerCase()));
+  const filteredClients = clients.filter((client) => {
+    const matchesSearch = client.name.toLowerCase().includes(search.toLowerCase()) || client.email.toLowerCase().includes(search.toLowerCase()) || client.company.toLowerCase().includes(search.toLowerCase());
+    const matchesStatus = statusFilter === "All" || statusFilter === client.status;
+    return matchesSearch && matchesStatus;
+  });
 
   return (
     <div className={darkMode ? "dashboard dark-mode" : "dashboard"}>
@@ -104,10 +110,25 @@ function ClientDashboard() {
                 )}
                 {/* Form (shown only when toggled) */}
                 {showForm && <ClientForm onAddClient={handleAddClient} onCancel={() => setShowForm(false)} />} {/* Table with handlers */}
-                <label className="search-label" htmlFor="search">
-                  Search Clients
-                </label>
-                <input id="search" className="search-input" type="text" value={search} onChange={(e) => setSearch(e.target.value)} />
+                <div className="search-container">
+                  <div className="search-group">
+                    <label className="search-label" htmlFor="search">
+                      Search Clients
+                    </label>
+                    <input id="search" className="search-input" type="text" value={search} onChange={(e) => setSearch(e.target.value)} />
+                  </div>
+                  <div className="status-group">
+                    <label className="status-label" htmlFor="statusFilter">
+                      Filter by Status
+                    </label>
+                    <select id="statusFilter" className="status-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+                      <option value="All">All</option>
+                      <option value="Active">Active</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Inactive">Inactive</option>
+                    </select>
+                  </div>
+                </div>
                 <ClientTable clients={filteredClients} onSave={handleSave} onDelete={handleDelete} />
               </>
             }

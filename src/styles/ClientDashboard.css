@@ -22,6 +22,7 @@
 
 /* "Add" button */
 .add-btn {
+  margin: 1rem;
   padding: 9px 7px;
   background: #3860d6;
   color: #ffffff;
@@ -84,8 +85,16 @@
 }
 
 /* ==========================================
-   SEARCH BAR
+   SEARCH BAR & STATUS FILTER
 ========================================= */
+.search-container {
+  display: flex;
+}
+
+.search-group {
+  flex: 1;
+}
+
 .search-input {
   background: var(--input-bg);
   color: var(--input-text);
@@ -94,6 +103,7 @@
   padding: 0.7rem 0.7rem;
   margin: 1rem;
   box-shadow: 0 4px 20px #0000001a;
+  width: calc(100% - 2rem);
 }
 
 .search-input:focus {
@@ -103,9 +113,28 @@
 }
 
 .search-label {
+  display: block;
   font-size: 0.8em;
   font-weight: 500;
   margin: 1rem 0 0 1rem;
+}
+
+.status-label {
+  display: block;
+  font-size: 0.8em;
+  font-weight: 500;
+  margin: 1rem 0 0 1rem;
+}
+
+.status-select {
+  background: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 0.7rem 0.7rem;
+  margin: 1rem;
+  box-shadow: 0 4px 20px #0000001a;
+  width: 10rem;
 }
 
 /* =========================================================
@@ -239,5 +268,13 @@
   .recharts-default-legend {
     font-size: 11px;
     margin-bottom: 1rem;
+  }
+
+  /* Search container and status filter adjustments for small screens */
+  .search-container {
+    flex-direction: column;
+  }
+  .status-select {
+    width: calc(100% - 2rem);
   }
 }
